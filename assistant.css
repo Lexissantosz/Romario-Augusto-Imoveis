@@ -1,0 +1,62 @@
+/* Atendimento flutuante - Romário Augusto v0.3.0 */
+.ra-support {
+  --ra-gold:#d9ac58; --ra-dark:#101c29; --ra-line:#e5dfd2;
+  position:fixed;right:24px;bottom:24px;z-index:90;
+  color:#17242d;font-family:var(--sans,system-ui,sans-serif);
+}
+.compact-view .ra-support {right:max(13px,calc((100vw - 430px)/2 + 13px));bottom:94px}
+.ra-support [hidden]{display:none!important}
+.ra-launchers{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ra-fab{display:flex;align-items:center;gap:10px;min-height:54px;padding:7px 16px 7px 9px;border-radius:999px;font-size:14px;font-weight:750;box-shadow:0 7px 26px #101c2940;border:1px solid #ffffff22;transition:transform .16s;line-height:1.15}
+.ra-fab:hover{transform:translateY(-2px)}
+.ra-fab span:first-child{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#00000012}
+.ra-fab svg{width:25px;height:25px}
+.ra-fab-assistant{color:#162230;background:linear-gradient(115deg,#f1d18b,#c99a43)}
+.ra-fab-whatsapp{background:#168b54;color:white;text-decoration:none}
+.ra-fab-whatsapp span:first-child{background:#ffffff14}
+.ra-fab-whatsapp svg{fill:currentColor;stroke:none;width:26px;height:26px}
+.ra-panel{width: min(386px,calc(100vw - 26px));max-height:calc(100dvh - 115px);height: min(590px,calc(100dvh - 115px));border-radius:20px;background:#f8f6f0;border:1px solid #ab936752;box-shadow:0 18px 54px #08131d55;overflow:hidden;display:flex;flex-direction:column}
+.compact-view .ra-panel{width:min(396px,calc(100vw - 26px));height:min(545px,calc(100dvh - 175px));max-height:calc(100dvh - 175px)}
+.ra-panel-header{display:flex;gap:11px;align-items:center;background:#101c29;color:#fff;padding:14px 12px;border-bottom:2px solid #cda050}
+.ra-avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#e5b762;color:#15212d;flex:none}
+.ra-avatar svg{width:27px;height:27px}
+.ra-panel-title{flex:1;min-width:0}
+.ra-panel-title strong{font-size:16px;display:block}
+.ra-panel-title small{display:block;font-size:12px;color:#e0cc9e;margin-top:2px}
+.ra-panel-header button{color:#f9f5ed;display:grid;place-items:center;width:36px;height:40px;border-radius:9px;flex:none}
+.ra-panel-header button:hover{background:#ffffff15}
+.ra-panel-header button svg{width:20px;height:20px}
+.ra-messages{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 13px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+.ra-msg{min-width:0;max-width:94%;display:flex;flex-direction:column;gap:7px}
+.ra-msg.ra-bot{align-self:flex-start}
+.ra-msg.ra-user{align-self:flex-end}
+.ra-bubble{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5;padding:11px 13px;border-radius:15px;background:#fff;border:1px solid #e5dfd2;border-bottom-left-radius:4px}
+.ra-user .ra-bubble{background:#152432;color:#fff;border-color:#152432;border-radius:15px 15px 4px 15px}
+.ra-msg-meta{font-size:11px;color:#7f786a;margin-left:4px}
+.ra-actions{display:flex;flex-wrap:wrap;gap:6px}
+.ra-chip{background:white;border:1px solid #bba26d;color:#665020;font-size:13px;font-weight:650;padding:8px 10px;border-radius:11px;text-align:left;line-height:1.3}
+.ra-chip:hover,.ra-chip:focus-visible{background:#f0e1bd}
+.ra-property{background:white;border:1px solid #e4ded3;padding:10px;border-radius:11px;text-align:left;display:block;width:100%;color:#17242d}
+.ra-property:hover{border-color:#bf9448;background:#fffaf0}
+.ra-property strong,.ra-property small,.ra-property b{display:block}
+.ra-property strong{font-size:14px;color:#132330;margin-bottom:2px}
+.ra-property small{font-size:12px;color:#5d6870}
+.ra-property b{color:#926b26;margin-top:5px;font-size:14px}
+.ra-compose{padding:10px 12px 11px;background:white;border-top:1px solid #e5dfd2}
+.ra-compose form{display:flex;align-items:center;gap:7px}
+.ra-compose input{flex:1;min-width:0;border:1px solid #d9d3c8;background:#faf9f6;color:#16242e;font-size:16px;min-height:47px;padding:10px 11px;border-radius:11px;font-family:inherit}
+.ra-compose button{flex:none;width:47px;height:47px;border-radius:11px;background:#d7a853;color:#14202d;display:grid;place-items:center}
+.ra-compose p{margin:5px 0 0;color:#687279;font-size:11px;line-height:1.36}
+.ra-wa-modal .ra-bubble{font-size:15px}
+@media(max-width:760px){
+ .ra-support{right:12px;bottom:84px}
+ .compact-view .ra-support{right:12px;bottom:max(83px,calc(env(safe-area-inset-bottom) + 75px))}
+ .ra-fab{min-height:49px;width:49px;height:49px;padding:0;justify-content:center}
+ .ra-fab span:first-child{background:transparent;width:32px;height:32px}
+ .ra-fab .ra-fab-label{display:none}
+ .ra-launchers{gap:9px}
+ .ra-panel{width:calc(100vw - 24px);height:min(570px,calc(100dvh - 152px))}
+ .compact-view .ra-panel{width:min(396px,calc(100vw - 24px));height:min(546px,calc(100dvh - 165px))}
+}
+@media(prefers-reduced-motion:reduce){.ra-fab{transition:none}}
+
