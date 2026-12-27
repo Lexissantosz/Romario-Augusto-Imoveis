@@ -60,3 +60,8 @@
 }
 @media(prefers-reduced-motion:reduce){.ra-fab{transition:none}}
 
+/* The phone preview uses the same compact floating controls as a physical phone. */
+.compact-view .ra-fab{min-height:49px;width:49px;height:49px;padding:0;justify-content:center}
+.compact-view .ra-fab span:first-child{background:transparent;width:32px;height:32px}
+.compact-view .ra-fab .ra-fab-label{display:none}
+.compact-view .ra-launchers{gap:9px}
